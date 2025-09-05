@@ -13,11 +13,19 @@
         android:orientation="vertical"
         android:padding="12dp">
 
+        <ImageView
+            android:id="@+id/ivCarImage"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:scaleType="centerCrop"
+            android:contentDescription="Car Image" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:layout_marginTop="8dp">
 
             <TextView
                 android:id="@+id/tvCarName"
@@ -26,85 +34,51 @@
                 android:layout_weight="1"
                 android:text="BMW 5 Series"
                 android:textSize="18sp"
-                android:textStyle="bold"
-                android:textColor="@android:color/holo_blue_dark" />
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvCarPrice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="€76/day"
-                android:textSize="14sp"
-                android:textColor="@android:color/black" />
+                android:textSize="14sp" />
         </LinearLayout>
 
+
+        <TextView
+            android:id="@+id/tvCarType"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Luxury"
+            android:layout_marginTop="4dp" />
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_car" />
+
+        <TextView
+            android:id="@+id/tvCarTransmission"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Automatic"
+            android:layout_marginTop="2dp" />
 
         <ImageView
-            android:id="@+id/ivCarImage"
-            android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:scaleType="fitCenter"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="8dp" />
-
-        <LinearLayout
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_transmission" />
+        <TextView
+            android:id="@+id/tvCarAC"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="4dp">
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@drawable/ic_car" />
-
-            <TextView
-                android:id="@+id/tvCarType"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Luxury"
-                android:layout_marginStart="8dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="4dp">
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@drawable/ic_transmission" />
-
-            <TextView
-                android:id="@+id/tvCarTransmission"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Automatic"
-                android:layout_marginStart="8dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="4dp">
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@drawable/ic_snowflake" />
-
-            <TextView
-                android:id="@+id/tvCarAC"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="AC: Yes"
-                android:layout_marginStart="8dp" />
-        </LinearLayout>
-
+            android:text="AC: Yes"
+            android:layout_marginTop="2dp" />
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_snowflake" />
     </LinearLayout>
 </androidx.cardview.widget.CardView>
+
 
 
