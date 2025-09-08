@@ -1,23 +1,22 @@
 package com.example.carrentalapp
-
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.carrentalapp.databinding.FragmentCarListBinding
 
 class CarListFragment : Fragment() {
 
-    private var _binding: FragmentCarListBinding? = null
-    private val binding get() = _binding!!
+    private lateinit var binding: FragmentCarListBinding
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentCarListBinding.inflate(inflater, container, false)
+        binding = FragmentCarListBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -25,21 +24,26 @@ class CarListFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val carList = listOf(
-            CarModel("BMW 5 Series", "€76/day", "https://www.nicepng.com/png/detail/340-3406804_blue-bmw-m2-coupe-car-png-image-pngpix.png", "Luxury", "Automatic", "Yes"),
-            CarModel("Audi A6", "€70/day", "https://www.vhv.rs/dpng/d/490-4906495_white-audi-png-image-audi-car-png-transparent.png", "Luxury", "Automatic", "Yes"),
-            CarModel("Mercedes C Class", "€68/day", "https://purepng.com/public/uploads/large/purepng.com-mercedes-amg-gt-solarbeam-carcarvehicletransportmercedes-benzmercedes-amg-961524658442xqrqv.png", "Business", "Automatic", "Yes"),
-            CarModel("Toyota Corolla", "€40/day", "https://www.nicepng.com/png/detail/45-459561_best-free-toyota-png-in-high-resolution-toyota.png", "Economy", "Manual", "Yes"),
-            CarModel("Ford Focus", "€35/day", "https://www.pngarts.com/files/4/Ford-PNG-Image.png", "Economy", "Manual", "No")
+            CarModel("BMW 5 Series", "€76/day", "https://images.prismic.io/shacarlacca/ZDhkNDdkZGUtNjlkNy00N2VkLWE3ZDEtZmY0MjU1ZTA0ODdh_53645352-d432-4458-ba7f-908bbac6ffcarulecf-450.png?auto=format,compress", "Luxury", "Automatic Transmission", "Yes"),
+            CarModel("Audi A6", "€70/day", "https://audi.safamotor.com/wp-content/uploads/2018/12/audi-a7-sportback-750x422.jpg", "Luxury", "Automatic Transmission", "Yes"),
+            CarModel("Mercedes C Class", "€68/day", "https://s1.autorating.ru/upload/iblock/17e/17ec1d60858bc16ca4289800b0a75b27.png", "Business", "Automatic Transmission", "Yes"),
+            CarModel("Toyota Corolla", "€40/day", "https://toyota-ua.com/uploads/media/dc_site/0001/12/7684767e41d17322912da5ebdf9948eb073f4209.png", "Economy", "Manual Transmission", "Yes"),
+            CarModel("Lamborgini", "€500/day", "https://img.freepik.com/premium-photo/purple-lamborghini-with-black-wheel-isolated-white-background_725455-208.jpg", "Luxury", "Manual Transmission", "Yes"),
+            CarModel("Ford Focus", "€35/day", "https://images.hgmsites.net/med/2022-ford-ranger-xlt-4wd-supercrew-5-box-side-exterior-view_100840229_m.jpg", "Economy", "Manual Transmission", "No")
+
         )
 
+        val adapter = CarAdapter(carList) { car ->
+            val action = CarListFragmentDirections
+                .actionCarListFragmentToCarDetailFragment(
+                    carName = car.name,
+                    carPrice = car.pricePerDay,
+                    carImageUrl = car.imageUrl
+                )
+            findNavController().navigate(action)
+        }
         binding.recyclerViewCars.layoutManager = LinearLayoutManager(requireContext())
-        binding.recyclerViewCars.adapter = CarAdapter(carList)
-    }
+        binding.recyclerViewCars.adapter = adapter
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
     }
 }
-
-
