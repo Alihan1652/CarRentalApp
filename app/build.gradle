@@ -1,22 +1,22 @@
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
-    id("androidx.navigation.safeargs.kotlin")
-    id("kotlin-kapt")
+    alias(libs.plugins.android.application)          // Плагин Android приложения
+    alias(libs.plugins.kotlin.android)               // Плагин Kotlin для Android
+    id("androidx.navigation.safeargs.kotlin")        // SafeArgs для передачи данных между фрагментами
+    id("kotlin-kapt")                                // Для аннотаций (нужен Glide, Room и т.д.)
 }
 
 android {
     buildFeatures {
-        viewBinding true
+        viewBinding true                             // Включаем ViewBinding для удобной работы с layout
     }
 
     namespace 'com.example.carrentalapp'
-    compileSdk 36
+    compileSdk 36                                    // SDK, под который компилируется приложение
 
     defaultConfig {
         applicationId "com.example.carrentalapp"
-        minSdk 28
-        targetSdk 36
+        minSdk 28                                    // Минимальная версия Android
+        targetSdk 36                                 // Целевая версия Android
         versionCode 1
         versionName "1.0"
 
@@ -25,31 +25,41 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            minifyEnabled false                      // Отключаем обфускацию (ProGuard)
+            proguardFiles getDefaultProguardFile(
+                    'proguard-android-optimize.txt'
+            ), 'proguard-rules.pro'
         }
     }
+
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_11
+        sourceCompatibility JavaVersion.VERSION_11   // Язык Java 11
         targetCompatibility JavaVersion.VERSION_11
     }
     kotlinOptions {
-        jvmTarget = '11'
+        jvmTarget = '11'                             // Kotlin JVM 11
     }
 }
 
 dependencies {
-    implementation("io.coil-kt:coil:2.6.0")
-    implementation 'com.github.bumptech.glide:glide:4.16.0'
-    implementation libs.androidx.navigation.fragment.ktx
-    implementation libs.androidx.navigation.ui.ktx
-    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
-    implementation libs.androidx.core.ktx
-    implementation libs.androidx.appcompat
-    implementation libs.material
-    implementation libs.androidx.activity
-    implementation libs.androidx.constraintlayout
-    testImplementation libs.junit
-    androidTestImplementation libs.androidx.junit
-    androidTestImplementation libs.androidx.espresso.core
+    // Загрузка картинок
+    implementation("io.coil-kt:coil:2.6.0")          // Coil (лёгкая библиотека для картинок)
+    implementation 'com.github.bumptech.glide:glide:4.16.0' // Glide (ещё одна библиотека для картинок)
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0' // Компилятор для Glide
+
+    // Навигация
+    implementation libs.androidx.navigation.fragment.ktx   // Навигация между фрагментами
+    implementation libs.androidx.navigation.ui.ktx         // Навигация с ActionBar/BottomNav
+
+    // Основные библиотеки AndroidX
+    implementation libs.androidx.core.ktx            // Базовые Kotlin расширения
+    implementation libs.androidx.appcompat           // Поддержка старых версий Android
+    implementation libs.material                     // Material Design
+    implementation libs.androidx.activity            // Поддержка Activity
+    implementation libs.androidx.constraintlayout    // ConstraintLayout для верстки
+
+    // Тесты
+    testImplementation libs.junit                    // JUnit для юнит-тестов
+    androidTestImplementation libs.androidx.junit    // AndroidX JUnit для UI-тестов
+    androidTestImplementation libs.androidx.espresso.core // Espresso для UI-тестов
 }
